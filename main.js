@@ -7,15 +7,18 @@ function initGalleries() {
     var track = gallery.querySelector('.gallery-track');
     if (!track) return;
 
-    // Wrap each image in a slide div to prevent bleed between images
+    // Wrap each image in a slide div to prevent bleed between images. Images
+    // already grouped into a slide in the markup (e.g. a .gallery-pair of two
+    // portrait shots) stay together as one slide.
     track.querySelectorAll('img').forEach(function(img) {
+      if (img.closest('.gallery-slide')) return;
       var slide = document.createElement('div');
       slide.className = 'gallery-slide';
       img.parentNode.insertBefore(slide, img);
       slide.appendChild(img);
     });
 
-    var total   = gallery.querySelectorAll('img').length;
+    var total   = track.querySelectorAll('.gallery-slide').length;
     var footer  = gallery.nextElementSibling;
     if (!footer) return;
 

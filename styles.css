@@ -367,6 +367,11 @@ body {
 }
 .gallery-align-left .gallery-slide { justify-content: flex-start; }
 
+/* Two portrait images sharing one slide, side by side with a gap; each is
+   capped at half the width so the pair always fits. */
+.gallery-pair { gap: 12px; }
+.gallery-track .gallery-pair img { max-width: calc(50% - 6px); }
+
 .gallery-track img {
   width: auto;
   max-width: 100%;

@@ -25,7 +25,7 @@ This is the static personal portfolio site for Orhun Mersin (a.k.a. kekik), depl
 **Bio/CV content is also duplicated.** The bio and CV text exists both inline in `index.html` (`#bio`, `#cv`) and again as full standalone pages at `bio/index.html` and `cv/index.html` (for direct linking/SEO). Content edits to bio or CV need to be applied in both places.
 
 **`main.js` is one file of independent, self-contained init functions**, all wired up on a single `DOMContentLoaded` listener at the bottom of the file. Each is safe to call on pages that don't have the relevant markup (they early-return if their root element isn't found):
-- `initGalleries` — auto-advancing image carousels (`.gallery` / `.gallery-track`) with dots, per-slide photo credits (from a JSON `data-credits` attribute), and a counter; pauses on hover/touch and when scrolled out of view (`IntersectionObserver`).
+- `initGalleries` — auto-advancing image carousels (`.gallery` / `.gallery-track`) with dots, per-slide photo credits (from a JSON `data-credits` attribute), and a counter; pauses on hover/touch and when scrolled out of view (`IntersectionObserver`). Each `<img>` becomes its own slide, unless it is already inside a `.gallery-slide` written in the markup — e.g. `<div class="gallery-slide gallery-pair">` holding two portrait images side by side as one slide. Dots and `data-credits` count slides, not images.
 - `initLightbox` — click-to-enlarge for gallery and drag-overlay images.
 - `initLazyVideos` — lazily sets `src` on `iframe[data-src]` (Vimeo embeds) and drops playback quality for background/autoplay embeds.
 - `initVideoExpand` — moves a `<video>` into a fullscreen-style overlay and restores it to its original DOM position on close.
