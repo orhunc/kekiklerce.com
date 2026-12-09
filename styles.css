@@ -121,7 +121,9 @@ body {
   transition: transform 0.25s ease, color 0.2s;
 }
 
-.nav-section.open .chevron {
+/* Direct children only (here and on .nav-items below): sections can nest, and
+   an open parent must not open or rotate anything inside its subsections. */
+.nav-section.open > .section-label .chevron {
   transform: rotate(90deg);
   color: var(--accent);
 }
@@ -136,7 +138,7 @@ body {
   margin-top: 0;
 }
 
-.nav-section.open .nav-items {
+.nav-section.open > .nav-items {
   max-height: 600px;
   opacity: 1;
   margin-top: 2px;
@@ -161,6 +163,50 @@ body {
 .nav-item.active {
   color: var(--text);
   border-left-color: var(--accent);
+}
+
+/* ── NESTED CATEGORIES (performances › theatre, drag) ──
+   The parent is a toggle with no page of its own; opening it reveals only the
+   subsection labels. Each subsection behaves like a normal category: its label
+   links to its page, and its entries show only while that subsection is open. */
+.nav-section.open > .nav-subsections { max-height: 1400px; }
+
+/* Guide rule down the left marks everything that belongs to "performances". */
+.nav-subsections { border-left: 1px solid var(--text-faint); }
+
+.nav-subsection { margin-top: 4px; }
+
+/* Its own tier: capitals like a category, but dark ink instead of the accent
+   colour and a step smaller, so it reads as below PERFORMANCES and above the
+   sans-serif entries. */
+.subsection-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 20px 3px 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.subsection-label:hover,
+.nav-subsection.open > .subsection-label { color: var(--accent); }
+
+.nav-subsection.open > .subsection-label .chevron {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+.nav-subsection > .nav-items { margin-left: 10px; }
+.nav-subsection.open > .nav-items {
+  max-height: 600px;
+  opacity: 1;
+  margin-top: 2px;
 }
 
 /* ── MAIN ── */
@@ -374,6 +420,14 @@ body {
   -webkit-hyphens: auto;
   hyphens: auto;
 }
+
+/* Multilingual epigraph: Latin-script lines hang from the left, Arabic-script
+   lines (dir="rtl") from the right, so the languages meet mid-column. Explicit
+   alignment overrides the justify inherited from .entry-text. The bottom margin
+   stands in for the blank line before any text that follows. */
+.epigraph { display: block; margin-bottom: 1.5em; }
+.epigraph-line { display: block; text-align: left; }
+.epigraph-line[dir="rtl"] { text-align: right; }
 
 .entry-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 20px; }
 

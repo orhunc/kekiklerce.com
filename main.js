@@ -257,13 +257,16 @@ function initVideoExpand() {
   });
 }
 
-/* ── PRESS TOGGLE ── */
-function initPressToggle() {
-  var toggle = document.getElementById('press-toggle');
-  var section = document.getElementById('section-press');
-  if (!toggle || !section) return;
-  toggle.addEventListener('click', function() {
-    section.classList.toggle('open');
+/* ── SECTION TOGGLES ── */
+/* Labels marked .section-toggle (press, performances) have no page of their
+   own: they open and close their section in place. Category labels that link
+   to a page are left alone. */
+function initSectionToggles() {
+  document.querySelectorAll('#sidebar .section-toggle').forEach(function(toggle) {
+    toggle.addEventListener('click', function() {
+      var section = toggle.closest('.nav-section');
+      if (section) section.classList.toggle('open');
+    });
   });
 }
 
@@ -295,9 +298,12 @@ function initMobileMenu() {
   });
   backdrop.addEventListener('click', close);
 
-  // Close sidebar when a nav link is clicked
+  // Close sidebar when a nav link is clicked — but not on a toggle, or the
+  // drawer would shut the moment a section expands.
   sidebar.addEventListener('click', function(e) {
-    if (e.target.closest('a')) close();
+    var link = e.target.closest('a');
+    if (!link || link.classList.contains('section-toggle')) return;
+    close();
   });
 }
 
@@ -413,6 +419,6 @@ document.addEventListener('DOMContentLoaded', function() {
   initCustomVideoControls();
   initScrollSpy();
   initHomeScrollSpy();
-  initPressToggle();
+  initSectionToggles();
   initMobileMenu();
 });
