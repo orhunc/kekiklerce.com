@@ -786,8 +786,6 @@ body {
   color: var(--text-mid);
   margin-bottom: 16px;
   text-align: justify;
-  -webkit-hyphens: auto;
-  hyphens: auto;
 }
 
 .bio-contact {
